@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --pink: #d85c8a;
+        --rose: #b83c70;
+        --dark: #63384d;
+        --muted: #987184;
+        --cream: #fff8f5;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background:
+          radial-gradient(ellipse at top left, #ffe0ed, transparent 60%),
+          radial-gradient(ellipse at bottom right, #e9dcfa, transparent 60%),
+          #fff6f9;
+        color: var(--dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #d85c8a;
+        outline-offset: 5px;
+      }
+      .page {
+        max-width: 1150px;
+        padding: 28px 32px 35px;
+        margin: auto;
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: var(--rose);
+      }
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #e8acc2;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        letter-spacing: 0;
+      }
+      .customize {
+        background: #fff9;
+        color: var(--rose);
+        padding: 9px 15px;
+        border: 1px solid #edccda;
+        border-radius: 30px;
+        font-size: 12px;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        background: #fffaf8de;
+        border: 1px solid white;
+        border-radius: 28px;
+        box-shadow: 0 25px 90px #a24e7820;
+        overflow: hidden;
+        min-height: 490px;
+      }
+      .content {
+        position: relative;
+        padding: 60px 45px;
+        align-self: center;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--rose);
+        font-weight: 600;
+        margin-bottom: 22px;
+      }
+      .eyebrow:before {
+        content: "";
+        height: 1px;
+        width: 30px;
+        background: #d78da9;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(40px, 5.3vw, 68px);
+        line-height: 1.08;
+        font-weight: 400;
+        letter-spacing: -2.8px;
+      }
+      h1 em {
+        color: var(--pink);
+        font-weight: 400;
+        display: block;
+      }
+      .description {
+        color: var(--muted);
+        line-height: 1.85;
+        font-size: 15px;
+        margin: 23px 0 29px;
+        max-width: 390px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .primary,
+      .secondary {
+        border-radius: 12px;
+        padding: 14px 21px;
+        font-size: 13px;
+        font-weight: 600;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          background 0.25s;
+      }
+      .primary {
+        color: white;
+        border: none;
+        background: linear-gradient(120deg, #e680a4, #c7497d);
+        box-shadow: 0 8px 22px #d85c8a38;
+      }
+      .secondary {
+        background: transparent;
+        color: var(--rose);
+        border: 1px solid #e9b9ce;
+      }
+      .primary:hover,
+      .secondary:hover {
+        transform: translateY(-3px);
+      }
+      .signature {
+        margin-top: 31px;
+        color: #ac8998;
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 13px;
+      }
+      .illustration {
+        min-height: 490px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        background: radial-gradient(
+          circle at center,
+          #fff5f4 0%,
+          #f8d9e7 57%,
+          #efd2e9 100%
+        );
+        overflow: hidden;
+        padding: 40px 15px 64px;
+      }
+      .illustration::before,
+      .illustration::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border: 1px solid #fff8;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .illustration::after {
+        width: 400px;
+        height: 400px;
+        border-color: #ffffff60;
+      }
+      .tag {
+        position: absolute;
+        top: 30px;
+        color: #b97891;
+        letter-spacing: 3px;
+        font-size: 10px;
+      }
+      .sparkle {
+        position: absolute;
+        color: #fff;
+        font-size: 24px;
+        animation: twinkle 3s infinite alternate;
+      }
+      .s1 {
+        left: 17%;
+        top: 22%;
+      }
+      .s2 {
+        right: 16%;
+        top: 27%;
+        animation-delay: 1s;
+        font-size: 35px;
+      }
+      .s3 {
+        left: 11%;
+        top: 63%;
+        font-size: 18px;
+        animation-delay: 0.5s;
+      }
+      .s4 {
+        right: 12%;
+        top: 63%;
+        animation-delay: 1.5s;
+      }
+      .heart {
+        position: absolute;
+        color: #da8eaa;
+        animation: float 4s infinite ease-in-out;
+      }
+      .h1 {
+        left: 23%;
+        top: 38%;
+        font-size: 20px;
+      }
+      .h2 {
+        right: 23%;
+        top: 42%;
+        font-size: 14px;
+        animation-delay: 1.4s;
+      }
+      .h3 {
+        right: 29%;
+        top: 16%;
+        font-size: 13px;
+        animation-delay: 2s;
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.4;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-12px) rotate(10deg);
+        }
+      }
+      .cake {
+        width: 300px;
+        height: 290px;
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 18px 18px #b36c8a30);
+      }
+      .plate {
+        position: absolute;
+        bottom: 0;
+        left: 5px;
+        width: 290px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(#fff, #f6dce9);
+        border-bottom: 8px solid #e0b4c8;
+        box-shadow: 0 12px 20px #a5678035;
+      }
+      .layer {
+        position: absolute;
+        border-radius: 50% / 22%;
+        overflow: hidden;
+      }
+      .bottom {
+        bottom: 27px;
+        left: 28px;
+        width: 244px;
+        height: 128px;
+        background: linear-gradient(100deg, #e89ab3, #f8b8cf 45%, #e187a9);
+        box-shadow: inset 0 -8px 0 #d67d9b35;
+      }
+      .top {
+        bottom: 119px;
+        left: 66px;
+        width: 168px;
+        height: 96px;
+        background: linear-gradient(100deg, #f1aabc, #ffd0da 50%, #ed9ab5);
+      }
+      .frosting {
+        height: 39px;
+        position: absolute;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(#fffdf7, #ffe9eb);
+        border-radius: 50%;
+        z-index: 1;
+      }
+      .drip {
+        position: absolute;
+        top: 24px;
+        width: 27px;
+        height: 35px;
+        background: #ffeaec;
+        border-radius: 0 0 25px 25px;
+      }
+      .drip:nth-child(2) {
+        left: 12%;
+        height: 37px;
+      }
+      .drip:nth-child(3) {
+        left: 31%;
+        height: 29px;
+      }
+      .drip:nth-child(4) {
+        left: 52%;
+        height: 44px;
+      }
+      .drip:nth-child(5) {
+        left: 72%;
+        height: 32px;
+      }
+      .cake-dot {
+        position: absolute;
+        font-size: 13px;
+        color: #fff2f5;
+        top: 75%;
+        left: 20%;
+      }
+      .bottom .cake-dot:nth-last-child(2) {
+        left: 48%;
+      }
+      .bottom .cake-dot:last-child {
+        left: 77%;
+      }
+      .top .cake-dot {
+        top: 70%;
+        left: 43%;
+      }
+      .candle {
+        position: absolute;
+        z-index: 3;
+        bottom: 205px;
+        left: 141px;
+        width: 18px;
+        height: 52px;
+        border-radius: 5px 5px 2px 2px;
+        background: repeating-linear-gradient(
+          135deg,
+          #faf8f0 0px,
+          #faf8f0 7px,
+          #dc7e9d 7px,
+          #dc7e9d 14px
+        );
+        box-shadow: 2px 2px 6px #a3507650;
+      }
+      .wick {
+        width: 2px;
+        height: 9px;
+        background: #6b4553;
+        position: absolute;
+        left: 8px;
+        bottom: 100%;
+      }
+      .flame {
+        position: absolute;
+        width: 18px;
+        height: 30px;
+        left: 0;
+        bottom: calc(100% + 5px);
+        background: radial-gradient(
+          ellipse at bottom,
+          #fffbd4 12%,
+          #ffde74 45%,
+          #ffb176 80%
+        );
+        border-radius: 70% 30% 55% 45%;
+        transform: rotate(8deg);
+        box-shadow:
+          0 0 27px #ffbc67,
+          0 0 48px #ffda77;
+        transform-origin: bottom center;
+        animation: flicker 0.9s infinite alternate;
+        transition: opacity 0.4s;
+      }
+      @keyframes flicker {
+        from {
+          transform: rotate(-6deg) scale(0.95);
+        }
+        to {
+          transform: rotate(7deg) scale(1.09);
+        }
+      }
+      .cake.blown .flame {
+        opacity: 0;
+        animation: none;
+      }
+      .cake-caption {
+        position: absolute;
+        bottom: 28px;
+        z-index: 2;
+        color: #a86683;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        text-align: center;
+        font-style: italic;
+        padding: 0 12px;
+      }
+      .footer {
+        text-align: center;
+        color: #b3889c;
+        font-size: 12px;
+        margin-top: 25px;
+      }
+      dialog {
+        border: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(460px, calc(100% - 30px));
+        padding: 42px 30px 30px;
+        border-radius: 25px;
+        color: var(--dark);
+        background: #fffaf8;
+        box-shadow: 0 20px 80px #6e25454a;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      dialog[open] {
+        animation: appear 0.35s ease;
+      }
+      dialog::backdrop {
+        background: #6b3a5860;
+        backdrop-filter: blur(7px);
+      }
+      @keyframes appear {
+        from {
+          transform: translate(-50%, -46%) scale(0.94);
+          opacity: 0;
+        }
+        to {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+      }
+      .close {
+        position: absolute;
+        top: 13px;
+        right: 16px;
+        border: 0;
+        border-radius: 50%;
+        background: #f7e5ed;
+        width: 30px;
+        height: 30px;
+        color: var(--rose);
+        font-size: 20px;
+      }
+      .letter-icon {
+        display: grid;
+        place-items: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #f9e1eb;
+        font-size: 30px;
+        color: var(--pink);
+        margin: 0 auto 20px;
+      }
+      dialog h2 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 29px;
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .letter p {
+        font-size: 14px;
+        line-height: 1.9;
+        margin: 14px 0;
+        color: var(--muted);
+      }
+      .letter p:last-of-type {
+        font-family: Georgia, serif;
+        font-style: italic;
+        color: var(--rose);
+      }
+      .dialog-button {
+        width: 100%;
+        margin-top: 14px;
+      }
+      dialog label {
+        display: block;
+        font-size: 13px;
+        margin: 22px 0 8px;
+      }
+      dialog input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #dfb4c6;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--dark);
+      }
+      .confetti {
+        position: fixed;
+        top: -25px;
+        width: 9px;
+        height: 15px;
+        z-index: 999;
+        pointer-events: none;
+        border-radius: 3px;
+        animation: fall var(--duration) linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translate(var(--drift), 110vh) rotate(800deg);
+          opacity: 0.4;
+        }
+      }
+      @media (max-width: 760px) {
+        .page {
+          padding: 19px 16px 25px;
+        }
+        nav {
+          margin-bottom: 19px;
+        }
+        .main {
+          grid-template-columns: 1fr;
+        }
+        .content {
+          padding: 36px 27px;
+          text-align: center;
+        }
+        .eyebrow {
+          justify-content: center;
+          font-size: 10px;
+        }
+        .eyebrow:before {
+          display: none;
+        }
+        h1 {
+          font-size: 49px;
+        }
+        .description {
+          margin: 18px auto 23px;
+          font-size: 14px;
+        }
+        .actions {
+          justify-content: center;
+        }
+        .signature {
+          margin-top: 23px;
+        }
+        .illustration {
+          min-height: 370px;
+          padding: 25px 0 55px;
+        }
+        .cake {
+          transform: scale(0.88);
+        }
+        .tag {
+          top: 17px;
+        }
+        .cake-caption {
+          bottom: 18px;
+        }
+      }
+      @media (max-width: 360px) {
+        h1 {
+          font-size: 40px;
+        }
+        .content {
+          padding: 30px 16px;
+        }
+        .primary,
+        .secondary {
+          padding: 13px 15px;
+        }
+        .brand {
+          letter-spacing: 1.5px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <nav>
+        <!-- <div class="brand">
+          <span class="brand-icon">♡</span>
+          BIRTHDAY WISHES
+        </div> -->
+        <!-- <button class="customize" onclick="openName()">Ubah nama ✎</button> -->
+      </nav>
+
+      <main class="main">
+        <section class="content">
+          <div class="eyebrow">Hari istimewamu</div>
+          <h1>
+            Selamat ulang tahun ke 26th,
+            <em id="recipient">Nita Riyana</em>
+          </h1>
+          <p class="description">
+            Semoga hari ini seindah senyummu, sehangat hatimu, dan menjadi awal
+            dari begitu banyak cerita bahagia dalam hidupmu.
+          </p>
+          <div class="actions">
+            <button class="primary" onclick="openLetter()">
+              &nbsp; Buka surat
+            </button>
+            <button class="secondary" id="candleButton" onclick="blowCandle()">
+              Tiup lilin ✧
+            </button>
+          </div>
+          <div class="signature">
+            <!-- Dibuat dengan sepenuh hati, khusus untukmu. -->
+          </div>
+        </section>
+
+        <section
+          class="illustration"
+          aria-label="Kue ulang tahun berwarna merah muda"
+        >
+          <div class="tag">MAKE A WISH</div>
+          <span class="sparkle s1">✦</span>
+          <span class="sparkle s2">✧</span>
+          <span class="sparkle s3">✧</span>
+          <span class="sparkle s4">✦</span>
+          <span class="heart h1">♡</span>
+          <span class="heart h2">♡</span>
+          <span class="heart h3">♥</span>
+
+          <div class="cake" id="cake" aria-hidden="true">
+            <div class="plate"></div>
+            <div class="layer bottom">
+              <div class="frosting"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <span class="cake-dot">♥</span>
+              <span class="cake-dot">♥</span>
+              <span class="cake-dot">♥</span>
+            </div>
+            <div class="layer top">
+              <div class="frosting"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <span class="cake-dot">♡</span>
+            </div>
+            <div class="candle">
+              <div class="wick"></div>
+              <div class="flame"></div>
+            </div>
+          </div>
+
+          <div class="cake-caption" id="cakeCaption" aria-live="polite">
+            Pejamkan mata dan buatlah sebuah harapan.
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <!-- ♡ &nbsp; You deserve all the happiness in the world. -->
+      </footer>
+    </div>
+
+    <dialog id="letterDialog" class="letter">
+      <button
+        class="close"
+        aria-label="Tutup surat"
+        onclick="letterDialog.close()"
+      >
+        ×
+      </button>
+      <!-- <div class="letter-icon">♡</div> -->
+      <!-- <h2>Untukmu, <span id="letterName">Nita Riyana</span></h2> -->
+      <p>Selamat bertambah usia ke-26</p>
+      <p>
+        Semoga setiap langkahmu dipenuhi kebahagiaan, setiap doamu menemukan
+        jawabannya, dan setiap impian yang kamu perjuangkan perlahan menjadi
+        nyata.
+      </p>
+      <p>
+        Semoga selalu diberikan kesehatan, kebahagiaan, dan kesuksesan dalam
+        segala hal.
+      </p>
+      <!-- <p>
+        Terima kasih sudah menjadi dirimu sendiri. Jangan pernah lupa bahwa kamu
+        berharga, istimewa, dan pantas mendapatkan hal-hal terbaik dalam hidup.
+      </p> -->
+      <!-- <p>
+        Tetaplah tersenyum, tetaplah bersinar, dan jangan berhenti mencintai
+        dirimu sendiri.
+      </p> -->
+      <p>Happy birthday, beautiful soul.</p>
+      <!-- <button
+        class="primary dialog-button"
+        onclick="
+          letterDialog.close();
+          celebrate();
+        "
+      >
+        Kirim pelukan virtual ♡
+      </button> -->
+    </dialog>
+
+    <dialog id="nameDialog">
+      <button class="close" aria-label="Tutup" onclick="nameDialog.close()">
+        ×
+      </button>
+      <h2>Buat lebih personal ♡</h2>
+      <form id="nameForm">
+        <label for="nameInput">Nama perempuan yang berulang tahun</label>
+        <input
+          id="nameInput"
+          placeholder="Masukkan namanya..."
+          maxlength="35"
+          required
+        />
+        <button type="submit" class="primary dialog-button">Simpan nama</button>
+      </form>
+    </dialog>
+
+    <script>
+      const letterDialog = document.getElementById("letterDialog");
+      const nameDialog = document.getElementById("nameDialog");
+      const cake = document.getElementById("cake");
+      let blown = false;
+
+      function openLetter() {
+        letterDialog.showModal();
+      }
+
+      function openName() {
+        document.getElementById("nameInput").value =
+          document.getElementById("letterName").textContent;
+        nameDialog.showModal();
+      }
+
+      document
+        .getElementById("nameForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("nameInput").value.trim();
+          if (!name) return;
+          document.getElementById("recipient").textContent = name + "!";
+          document.getElementById("letterName").textContent = name;
+          nameDialog.close();
+        });
+
+      function blowCandle() {
+        blown = !blown;
+        cake.classList.toggle("blown", blown);
+        document.getElementById("candleButton").textContent = blown
+          ? "Nyalakan lagi ♡"
+          : "Tiup lilin ✧";
+        document.getElementById("cakeCaption").textContent = blown
+          ? "Semoga semua harapanmu menjadi nyata! ♡"
+          : "Pejamkan mata dan buatlah sebuah harapan.";
+        if (blown) celebrate();
+      }
+
+      function celebrate() {
+        const colors = [
+          "#e775a0",
+          "#f2aac4",
+          "#b99ad9",
+          "#ffd59c",
+          "#f6d3db",
+          "#ffffff",
+        ];
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduced) return;
+        for (let i = 0; i < 110; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          c.style.setProperty("--duration", 2 + Math.random() * 3 + "s");
+          c.style.setProperty("--drift", Math.random() * 240 - 120 + "px");
+          c.style.animationDelay = Math.random() * 0.7 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 6000);
+        }
+      }
+
+      for (const dialog of [letterDialog, nameDialog]) {
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    </script>
+  </body>
+</html>
